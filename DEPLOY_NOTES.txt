@@ -1,0 +1,11 @@
+SafeLink web deployment notes
+
+Render settings:
+Runtime: Python 3
+Build command: pip install -r requirements.txt
+Start command: gunicorn app:app --bind 0.0.0.0:$PORT
+
+Upload the CONTENTS of this folder to the root of a GitHub repository.
+The .gitignore excludes the local SQLite database so local scan history is not published.
+On Render's free filesystem, SQLite data may be lost when the service restarts/redeploys.
+Use persistent storage or a managed database if scan history must be retained reliably.

@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SafeLink - Smart Phishing Detector</title>
+  <meta
+    name="description"
+    content="SafeLink is a smart phishing URL detector that analyzes suspicious links in real time for homograph attacks, brand impersonation, obfuscation, and structural anomalies before you click."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient Background Layers -->
+  <div class="bg-canvas" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <div class="bg-glow bg-glow--cyan"></div>
+    <div class="bg-glow bg-glow--blue"></div>
+    <div class="bg-glow bg-glow--navy"></div>
+  </div>
+
+  <!-- Navigation Bar -->
+  <header class="navbar" id="top">
+    <div class="container navbar__inner">
+      <a href="#top" class="brand" aria-label="SafeLink Home">
+        <span class="brand__logo" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="shieldGrad" x1="4" y1="4" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#22d3ee" />
+                <stop offset="100%" stop-color="#2563eb" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M20 3L34 8.5V19.5C34 27.9 28 34.9 20 37.5C12 34.9 6 27.9 6 19.5V8.5L20 3Z"
+              fill="rgba(14, 165, 233, 0.14)"
+              stroke="url(#shieldGrad)"
+              stroke-width="2.2"
+            />
+            <path
+              d="M15.5 22.5L18.2 19.8M21.8 16.2L24.5 13.5M18 16.5C19.4 15.1 21.6 15.1 23 16.5L23.5 17C24.9 18.4 24.9 20.6 23.5 22L21.5 24M22 23.5C20.6 24.9 18.4 24.9 17 23.5L16.5 23C15.1 21.6 15.1 19.4 16.5 18L18.5 16"
+              stroke="#67e8f9"
+              stroke-width="2.1"
+              stroke-linecap="round"
+            />
+          </svg>
+        </span>
+        <span class="brand__text">
+          <span class="brand__name">Safe<span class="text-gradient">Link</span></span>
+          <span class="brand__tag">Smart Phishing Detector</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#scanner" class="nav-link">Scanner</a>
+        <a href="#about-project" class="nav-link">About</a>
+        <a href="#how-it-works" class="nav-link">How It Works</a>
+        <a href="#threat-vectors" class="nav-link">Threat Vectors</a>
+        <a href="#threat-lab" class="nav-link">Threat Lab</a>
+        <a href="#history-section" class="nav-link">History</a>
+        <a href="#team" class="nav-link">Team</a>
+      </nav>
+
+      <div class="navbar__actions">
+        <div class="status-pill" title="Heuristic Engine Running Locally">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Zero-Click Guard</span>
+        </div>
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menuToggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" hidden>
+      <a href="#scanner" class="mobile-drawer__link">URL Scanner</a>
+      <a href="#about-project" class="mobile-drawer__link">About Project</a>
+      <a href="#how-it-works" class="mobile-drawer__link">How It Works</a>
+      <a href="#threat-vectors" class="mobile-drawer__link">Threat Vectors</a>
+      <a href="#threat-lab" class="mobile-drawer__link">Threat Lab</a>
+      <a href="#history-section" class="mobile-drawer__link">Scan History</a>
+      <a href="#team" class="mobile-drawer__link">Team Members</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="scanner">
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <div class="hero__eyebrow">
+            <span class="badge-pulse" aria-hidden="true"></span>
+            <span>Real-Time Pre-Click URL Threat Intelligence</span>
+          </div>
+
+          <h1 class="hero__title">
+            Stay Safe.<br />
+            <span class="text-gradient">Browse Smart.</span>
+          </h1>
+
+          <p class="hero__subtitle">
+            Detect suspicious links before they become a threat.
+          </p>
+
+          <!-- Prominent URL Scanner Card -->
+          <div class="scanner-box glass-card">
+            <form id="scanForm" class="scanner-form" novalidate>
+              <label for="urlInput" class="sr-only">Enter a URL to inspect for phishing</label>
+              <div class="scanner-input-wrap">
+                <span class="scanner-input-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" stroke-linecap="round"/>
+                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" stroke-linecap="round"/>
+                  </svg>
+                </span>
+                <input
+                  type="text"
+                  id="urlInput"
+                  class="scanner-input"
+                  placeholder="Paste any suspicious URL (e.g., https://paypal.com.verify-login.tk/auth)"
+                  autocomplete="off"
+                  spellcheck="false"
+                />
+                <button
+                  type="button"
+                  id="clearInputBtn"
+                  class="input-clear-btn"
+                  aria-label="Clear URL input"
+                  hidden
+                >
+                  &times;
+                </button>
+              </div>
+              <button type="submit" id="scanBtn" class="btn-primary scanner-submit">
+                <span class="btn-primary__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke-linejoin="round"/>
+                    <path d="m9 12 2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <span class="btn-primary__label">Scan URL</span>
+              </button>
+            </form>
+
+            <!-- Demo Presets & Helper Bar -->
+            <div class="scanner-presets">
+              <span class="presets-label">Try sample links:</span>
+              <div class="presets-list">
+                <button type="button" class="preset-chip preset-chip--safe" data-sample="https://github.com/security/advisories">
+                  Safe Official
+                </button>
+                <button type="button" class="preset-chip preset-chip--warn" data-sample="https://bit.ly/3xVerifyAccount?next=portal">
+                  Shortener Lure
+                </button>
+                <button type="button" class="preset-chip preset-chip--danger" data-sample="http://paypal.com.account-verify-urgent.tk/login?session=9a8f2c">
+                  Brand Spoof
+                </button>
+                <button type="button" class="preset-chip preset-chip--danger" data-sample="https://xn--pple-43d.com@192.168.45.12:8080/signin/otp">
+                  Homograph + IP
+                </button>
+              </div>
+              <span class="shortcut-hint" aria-hidden="true"><kbd>/</kbd> to focus</span>
+            </div>
+          </div>
+
+          <p class="hero__description">
+            SafeLink inspects links locally before you ever visit them—dissecting domain anatomy,
+            detecting lookalike Punycode homographs, spotting brand impersonation, flagging obfuscated
+            redirects, and scoring structural risk across <strong>12 cybersecurity heuristics</strong> in milliseconds.
+          </p>
+
+          <!-- Trust Metrics Strip -->
+          <div class="hero__metrics">
+            <div class="metric-item">
+              <span class="metric-value">12</span>
+              <span class="metric-label">Heuristic Engines</span>
+            </div>
+            <div class="metric-divider" aria-hidden="true"></div>
+            <div class="metric-item">
+              <span class="metric-value">&lt;15ms</span>
+              <span class="metric-label">Inspection Latency</span>
+            </div>
+            <div class="metric-divider" aria-hidden="true"></div>
+            <div class="metric-item">
+              <span class="metric-value">100%</span>
+              <span class="metric-label">Client-Side Privacy</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cybersecurity Visual Showcase -->
+        <div class="hero__visual" aria-hidden="true">
+          <div class="cyber-stage glass-card">
+            <div class="cyber-stage__header">
+              <div class="window-dots">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="cyber-stage__title">SAFELINK // THREAT RADAR v2.4</span>
+              <span class="cyber-stage__badge">LIVE</span>
+            </div>
+
+            <div class="radar-core">
+              <div class="radar-ring radar-ring--outer"></div>
+              <div class="radar-ring radar-ring--mid"></div>
+              <div class="radar-ring radar-ring--inner"></div>
+              <div class="radar-sweep"></div>
+
+              <div class="radar-shield">
+                <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="heroShield" x1="20" y1="12" x2="100" y2="108" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#22d3ee" />
+                      <stop offset="55%" stop-color="#3b82f6" />
+                      <stop offset="100%" stop-color="#1d4ed8" />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    d="M60 12L98 27V56C98 81 81.5 101.5 60 109C38.5 101.5 22 81 22 56V27L60 12Z"
+                    fill="rgba(6, 182, 212, 0.12)"
+                    stroke="url(#heroShield)"
+                    stroke-width="2.5"
+                  />
+                  <path
+                    d="M60 24L87 35V55.5C87 74 75 89 60 95.5C45 89 33 74 33 55.5V35L60 24Z"
+                    fill="rgba(37, 99, 235, 0.12)"
+                    stroke="rgba(103, 232, 249, 0.45)"
+                    stroke-width="1.4"
+                    stroke-dasharray="4 3"
+                  />
+                  <path
+                    d="M46 60L55.5 69.5L75 50"
+                    stroke="#22d3ee"
+                    stroke-width="4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+
+              <!-- Orbiting Telemetry Nodes -->
+              <div class="telemetry-node telemetry-node--1">
+                <span class="node-dot node-dot--cyan"></span>
+                <span>IDN / Punycode</span>
+              </div>
+              <div class="telemetry-node telemetry-node--2">
+                <span class="node-dot node-dot--blue"></span>
+                <span>Brand Guard</span>
+              </div>
+              <div class="telemetry-node telemetry-node--3">
+                <span class="node-dot node-dot--emerald"></span>
+                <span>TLS &amp; Port Check</span>
+              </div>
+              <div class="telemetry-node telemetry-node--4">
+                <span class="node-dot node-dot--amber"></span>
+                <span>Entropy Analysis</span>
+              </div>
+            </div>
+
+            <div class="cyber-console">
+              <div class="console-line">
+                <span class="console-prompt">&gt;</span>
+                <span class="console-text">lexer.parse(url) <span class="text-cyan">OK</span></span>
+              </div>
+              <div class="console-line">
+                <span class="console-prompt">&gt;</span>
+                <span class="console-text">homograph.scan(unicode) <span class="text-emerald">VERIFIED</span></span>
+              </div>
+              <div class="console-line">
+                <span class="console-prompt">&gt;</span>
+                <span class="console-text">brand.levenshtein(domain) <span class="text-blue">ARMED</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Scan Results Panel (Revealed when a URL is scanned) -->
+    <section class="results-section" id="resultsSection" hidden aria-live="polite">
+      <div class="container">
+        <div class="results-shell glass-card" id="resultsCard">
+          <!-- Scanning Overlay -->
+          <div class="scan-loader" id="scanLoader" hidden>
+            <div class="scan-loader__bar"></div>
+            <p class="scan-loader__text">Running 12-point deep URL inspection...</p>
+          </div>
+
+          <div class="results-header">
+            <div class="results-verdict-group">
+              <span class="verdict-badge" id="verdictBadge">ANALYZING</span>
+              <h2 class="results-title" id="verdictTitle">Threat Assessment Complete</h2>
+              <p class="results-subtitle" id="verdictSummary"></p>
+            </div>
+            <div class="results-actions">
+              <button type="button" class="btn-ghost" id="copyReportBtn">Copy Report</button>
+              <button type="button" class="btn-ghost" id="exportJsonBtn">Export JSON</button>
+            </div>
+          </div>
+
+          <div class="results-overview-grid">
+            <!-- Score Gauge -->
+            <div class="score-panel">
+              <div class="gauge-wrap">
+                <svg class="gauge-svg" viewBox="0 0 160 160" aria-hidden="true">
+                  <circle class="gauge-track" cx="80" cy="80" r="64" />
+                  <circle class="gauge-progress" id="gaugeProgress" cx="80" cy="80" r="64" />
+                </svg>
+                <div class="gauge-center">
+                  <span class="gauge-score" id="riskScoreValue">0</span>
+                  <span class="gauge-label">RISK SCORE</span>
+                </div>
+              </div>
+              <div class="score-scale">
+                <span>0 Safe</span>
+                <span>35 Caution</span>
+                <span>65+ Phishing</span>
+              </div>
+            </div>
+
+            <!-- URL Anatomy Dissection -->
+            <div class="anatomy-panel">
+              <div class="panel-heading-row">
+                <h3>URL Anatomy Dissection</h3>
+                <span class="panel-tag">Zero-Click Parse</span>
+              </div>
+              <div class="scanned-url-box" id="scannedUrlDisplay"></div>
+              <div class="anatomy-grid" id="anatomyGrid"></div>
+              <div class="recommendation-box" id="recommendationBox"></div>
+            </div>
+          </div>
+
+          <!-- 12 Heuristic Checks Grid -->
+          <div class="checks-panel">
+            <div class="panel-heading-row">
+              <h3>Security Heuristic Signals</h3>
+              <span class="checks-counter" id="checksCounter">0 flags detected</span>
+            </div>
+            <div class="checks-grid" id="checksGrid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Project Section -->
+    <section class="section" id="about-project">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">About Project</span>
+          <h2 class="section-title">SafeLink - Smart Phishing Detector</h2>
+          <p class="section-desc">
+            A proactive cybersecurity web application built at <strong>Ramco Institute of Technology</strong>
+            to help everyday users and analysts evaluate suspicious URLs safely before clicking.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <article class="glass-card about-main">
+            <div class="about-main__top">
+              <span class="institution-badge">Ramco Institute of Technology</span>
+              <span class="panel-tag">Zero-Click Defense</span>
+            </div>
+            <h3>Purpose of the Phishing Detection System</h3>
+            <p>
+              Modern phishing campaigns hide behind deceptive subdomains, Punycode lookalike domains,
+              link shorteners, raw IP hosts, and urgent credential lures that traditional static blocklists
+              often fail to catch in time.
+            </p>
+            <p>
+              <strong>SafeLink - Smart Phishing Detector</strong> addresses this gap by performing instant,
+              zero-click lexical and structural inspection on any submitted link. Neither the browser nor
+              the Flask backend ever opens or fetches the target URL—delivering a transparent 0–100 heuristic
+              risk score, complete URL anatomy dissection, and persistent SQLite audit history while keeping
+              users protected from accidental payload execution.
+            </p>
+          </article>
+
+          <div class="about-pillars">
+            <article class="glass-card pillar-card">
+              <span class="pillar-card__code">01 // PURPOSE</span>
+              <h4>Pre-Click Threat Prevention</h4>
+              <p>Identifies structural deception tactics before a user visits a site or enters sensitive credentials.</p>
+            </article>
+            <article class="glass-card pillar-card">
+              <span class="pillar-card__code">02 // ENGINE</span>
+              <h4>12-Point Heuristic Scoring</h4>
+              <p>Inspects protocols, IP literals, IDN homographs, brand spoofing, high-risk TLDs, ports, and entropy.</p>
+            </article>
+            <article class="glass-card pillar-card">
+              <span class="pillar-card__code">03 // TRANSPARENCY</span>
+              <h4>Clear Intelligence Boundaries</h4>
+              <p>Explicitly separates local heuristic risk estimation from verified external phishing intelligence feeds.</p>
+            </article>
+            <article class="glass-card pillar-card">
+              <span class="pillar-card__code">04 // ARCHITECTURE</span>
+              <h4>Flask + SQLite Audit Trail</h4>
+              <p>Pairs a responsive cybersecurity interface with a REST API and persistent scan history storage.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How SafeLink Protects Users -->
+    <section class="section" id="how-it-works">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Architecture</span>
+          <h2 class="section-title">How SafeLink Protects You Before You Click</h2>
+          <p class="section-desc">
+            Traditional blocklists miss newly minted phishing domains created seconds ago.
+            SafeLink inspects the structure, semantics, and deception tactics inside the link itself.
+          </p>
+        </div>
+
+        <div class="cards-grid cards-grid--3">
+          <article class="feature-card glass-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                <path d="M4 7h16M4 12h10M4 17h13" stroke-linecap="round"/>
+                <circle cx="18" cy="14" r="3"/>
+                <path d="m20.2 16.2 1.8 1.8" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>1. Deep Lexical Dissection</h3>
+            <p>
+              Separates scheme, credential `@` traps, deceptive subdomains, the true registered domain,
+              port, path, and query tokens so attackers cannot hide behind long lookalike prefixes.
+            </p>
+          </article>
+
+          <article class="feature-card glass-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <path d="M9.5 11.5a2.5 2.5 0 1 1 5 0c0 1.5-2.5 2-2.5 3.5" stroke-linecap="round"/>
+                <circle cx="12" cy="17.5" r=".7" fill="currentColor"/>
+              </svg>
+            </div>
+            <h3>2. Homograph &amp; Brand Guard</h3>
+            <p>
+              Detects Punycode (`xn--`), mixed-script Unicode lookalikes (Cyrillic/Greek spoofs),
+              and Levenshtein typosquatting against high-value banking, cloud, and payment brands.
+            </p>
+          </article>
+
+          <article class="feature-card glass-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                <path d="M12 3v3m0 12v3M3 12h3m12 0h3" stroke-linecap="round"/>
+                <circle cx="12" cy="12" r="5"/>
+                <path d="M12 12l3-2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>3. Weighted Risk Telemetry</h3>
+            <p>
+              Combines Shannon entropy randomness, high-risk TLD intelligence, urgency lures, and
+              IP/shortener obfuscation into a transparent 0–100 score with human-readable evidence.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Threat Vectors Interactive Section -->
+    <section class="section" id="threat-vectors">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Threat Intelligence</span>
+          <h2 class="section-title">Common Phishing Tactics SafeLink Catches</h2>
+          <p class="section-desc">
+            Click <strong>Load &amp; Scan Example</strong> on any attack vector to watch SafeLink
+            expose the deception live in the scanner above.
+          </p>
+        </div>
+
+        <div class="vectors-grid">
+          <article class="vector-card glass-card">
+            <div class="vector-card__top">
+              <span class="vector-tag vector-tag--danger">Critical</span>
+              <span class="vector-code">IDN SPOOF</span>
+            </div>
+            <h3>Homograph &amp; Punycode Attacks</h3>
+            <p>
+              Attackers replace Latin letters with identical Cyrillic or Greek characters (e.g., `а` for `a`),
+              producing domains encoded as `xn--` that look indistinguishable from trusted sites.
+            </p>
+            <code class="vector-example">https://xn--pypal-4ve.com/signin</code>
+            <button type="button" class="btn-outline load-vector-btn" data-url="https://xn--pypal-4ve.com/signin">
+              Load &amp; Scan Example
+            </button>
+          </article>
+
+          <article class="vector-card glass-card">
+            <div class="vector-card__top">
+              <span class="vector-tag vector-tag--danger">High Risk</span>
+              <span class="vector-code">SUBDOMAIN DECOY</span>
+            </div>
+            <h3>Brand Subdomain Impersonation</h3>
+            <p>
+              Places a trusted domain name inside the subdomain prefix while the actual registered domain
+              controlled by the attacker sits right before the first slash.
+            </p>
+            <code class="vector-example">https://login.microsoftonline.com.security-check.xyz/auth</code>
+            <button type="button" class="btn-outline load-vector-btn" data-url="https://login.microsoftonline.com.security-check.xyz/auth">
+              Load &amp; Scan Example
+            </button>
+          </article>
+
+          <article class="vector-card glass-card">
+            <div class="vector-card__top">
+              <span class="vector-tag vector-tag--danger">Critical</span>
+              <span class="vector-code">@ CREDENTIAL TRAP</span>
+            </div>
+            <h3>Userinfo `@` Redirection Trick</h3>
+            <p>
+              Browsers treat everything before an `@` in the authority section as a username and
+              silently connect to the malicious host or raw IP address after `@`.
+            </p>
+            <code class="vector-example">https://accounts.google.com@45.83.122.9/verify</code>
+            <button type="button" class="btn-outline load-vector-btn" data-url="https://accounts.google.com@45.83.122.9/verify">
+              Load &amp; Scan Example
+            </button>
+          </article>
+
+          <article class="vector-card glass-card">
+            <div class="vector-card__top">
+              <span class="vector-tag vector-tag--warn">Suspicious</span>
+              <span class="vector-code">TYPOSQUAT</span>
+            </div>
+            <h3>Lookalike Typosquatting</h3>
+            <p>
+              Swaps or repeats characters (`rn` instead of `m`, `1` instead of `l`, `amaz0n`, `netflx`)
+              combined with urgent billing or OTP paths to trick hurried readers.
+            </p>
+            <code class="vector-example">http://amaz0n-prime-billing.top/update-card</code>
+            <button type="button" class="btn-outline load-vector-btn" data-url="http://amaz0n-prime-billing.top/update-card">
+              Load &amp; Scan Example
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Threat Lab: Batch Scanner & Phishing Awareness Challenge -->
+    <section class="section" id="threat-lab">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Interactive Lab</span>
+          <h2 class="section-title">SafeLink Threat Lab</h2>
+          <p class="section-desc">
+            Inspect multiple links at once from emails or chat logs, or test your eye in the
+            Phishing Detection Challenge.
+          </p>
+        </div>
+
+        <div class="lab-shell glass-card">
+          <div class="lab-tabs" role="tablist" aria-label="Threat Lab Modes">
+            <button
+              type="button"
+              class="lab-tab is-active"
+              role="tab"
+              aria-selected="true"
+              aria-controls="batchTabPanel"
+              id="batchTabBtn"
+              data-tab="batch"
+            >
+              Batch URL Inspector
+            </button>
+            <button
+              type="button"
+              class="lab-tab"
+              role="tab"
+              aria-selected="false"
+              aria-controls="quizTabPanel"
+              id="quizTabBtn"
+              data-tab="quiz"
+            >
+              Spot the Phish Challenge
+            </button>
+          </div>
+
+          <!-- Batch Inspector Panel -->
+          <div class="lab-panel" id="batchTabPanel" role="tabpanel" aria-labelledby="batchTabBtn">
+            <div class="batch-layout">
+              <div class="batch-input-col">
+                <label for="batchInput" class="batch-label">Paste multiple URLs (one per line, up to 25):</label>
+                <textarea
+                  id="batchInput"
+                  class="batch-textarea"
+                  rows="6"
+                  spellcheck="false"
+                  placeholder="https://docs.python.org/3/&#10;http://sbi-kyc-update.ml/login&#10;https://tinyurl.com/urgent-invoice&#10;https://g00gle-security.com@185.220.101.4/reset"
+                ></textarea>
+                <div class="batch-actions">
+                  <button type="button" class="btn-primary" id="runBatchBtn">Analyze Batch</button>
+                  <button type="button" class="btn-ghost" id="fillBatchSampleBtn">Load Sample Batch</button>
+                </div>
+              </div>
+              <div class="batch-results-col">
+                <div class="batch-results-header">
+                  <h4>Batch Triage Results</h4>
+                  <span id="batchSummaryBadge" class="panel-tag">Ready</span>
+                </div>
+                <div id="batchResultsList" class="batch-results-list">
+                  <p class="empty-hint">Run a batch analysis to see triaged risk scores and click any row for full inspection.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Spot the Phish Challenge Panel -->
+          <div class="lab-panel" id="quizTabPanel" role="tabpanel" aria-labelledby="quizTabBtn" hidden>
+            <div class="quiz-box" id="quizContainer"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recent Scan History -->
+    <section class="section" id="history-section">
+      <div class="container">
+        <div class="history-header">
+          <div>
+            <span class="section-eyebrow">Audit Log</span>
+            <h2 class="section-title">Recent Scan History</h2>
+          </div>
+          <button type="button" class="btn-ghost" id="clearHistoryBtn">Clear History</button>
+        </div>
+
+        <div class="glass-card history-card">
+          <div id="historyList" class="history-list">
+            <p class="empty-hint">No URLs scanned yet in this session. Scan a link above to build your audit trail.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team Members Section -->
+    <section class="section" id="team">
+      <div class="container">
+        <div class="team-header-row">
+          <div class="section-header">
+            <span class="section-eyebrow">Team Members</span>
+            <h2 class="section-title">Project Contributors</h2>
+            <p class="section-desc">
+              Designed and developed for <strong>SafeLink - Smart Phishing Detector</strong> at
+              <strong>Ramco Institute of Technology</strong>.
+            </p>
+          </div>
+          <div class="glass-card team-institution-card">
+            <span class="team-institution-card__label">Institution</span>
+            <strong class="team-institution-card__name">Ramco Institute of Technology</strong>
+            <span class="team-institution-card__project">SafeLink - Smart Phishing Detector</span>
+          </div>
+        </div>
+
+        <div class="team-grid">
+          <article class="glass-card team-card">
+            <div class="team-card__top">
+              <span class="team-card__index">MEMBER 01</span>
+              <span class="team-card__dot" aria-hidden="true"></span>
+            </div>
+            <h3 class="team-card__name">YUVASRI.S</h3>
+            <p class="team-card__project">SafeLink - Smart Phishing Detector</p>
+            <p class="team-card__college">Ramco Institute of Technology</p>
+          </article>
+
+          <article class="glass-card team-card">
+            <div class="team-card__top">
+              <span class="team-card__index">MEMBER 02</span>
+              <span class="team-card__dot" aria-hidden="true"></span>
+            </div>
+            <h3 class="team-card__name">PRAVEENA. P. M</h3>
+            <p class="team-card__project">SafeLink - Smart Phishing Detector</p>
+            <p class="team-card__college">Ramco Institute of Technology</p>
+          </article>
+
+          <article class="glass-card team-card">
+            <div class="team-card__top">
+              <span class="team-card__index">MEMBER 03</span>
+              <span class="team-card__dot" aria-hidden="true"></span>
+            </div>
+            <h3 class="team-card__name">RAJA DEVI.B</h3>
+            <p class="team-card__project">SafeLink - Smart Phishing Detector</p>
+            <p class="team-card__college">Ramco Institute of Technology</p>
+          </article>
+
+          <article class="glass-card team-card">
+            <div class="team-card__top">
+              <span class="team-card__index">MEMBER 04</span>
+              <span class="team-card__dot" aria-hidden="true"></span>
+            </div>
+            <h3 class="team-card__name">RICHITHA.S</h3>
+            <p class="team-card__project">SafeLink - Smart Phishing Detector</p>
+            <p class="team-card__college">Ramco Institute of Technology</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <span class="brand__name">Safe<span class="text-gradient">Link</span></span>
+        <p>SafeLink - Smart Phishing Detector &bull; Ramco Institute of Technology.</p>
+      </div>
+      <div class="footer__meta">
+        <span>Zero-Click Heuristic Inspection &bull; Flask &amp; SQLite Backend</span>
+        <a href="#top" class="footer__top">Back to Top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="analyzer.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
